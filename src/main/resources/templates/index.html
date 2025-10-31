@@ -1,0 +1,33 @@
+<!DOCTYPE html> 
+<html lang="es" xmlns:th="http://www.thymeleaf.org"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Recetorium</title> 
+    <link rel="stylesheet" th:href="@{/css/style.css}"> 
+    <link rel="icon" type="image/x-icon" th:href="@{/images/favicon.png}"> 
+</head> 
+<body> 
+ <header th:replace="fragments/header :: header-nav"></header>
+ 
+    <div class="container"> 
+        <h1>¡Te damos la bienvenida a Recetorium!</h1> 
+        <p>Recetas de cocina para todos los gustos</p> 
+ 
+        <h2>Nuestras recetas</h2> 
+        <div class="recetas-grid"> 
+            <div th:each="receta: ${recetas}" class="receta-card"> 
+                <img th:if="${receta.foto}" th:src="@{'/images/recetas/' + ${receta.foto}}"  alt="Foto de la receta"> 
+                <img th:unless="${receta.foto}" th:src="@{/images/recetas/receta_placeholder.png}"  alt="Foto no disponible"> 
+                <h3 th:text="${receta.nombre}">Título de la Receta</h3> 
+                <p th:text="${receta.instrucciones}">Descripción breve de la receta.</p> 
+            </div> 
+        <div class="ver-mas"> 
+           <a th:href="@{/recetas}">Ver más recetas...</a> 
+        </div>
+        </div> 
+    </div> 
+
+ <footer th:replace="fragments/footer :: footer-nav"></footer>
+</body> 
+</html>  

@@ -1,0 +1,42 @@
+<!DOCTYPE html> 
+<html lang="es" xmlns:th="http://www.thymeleaf.org"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Recetorium</title> 
+    <link rel="stylesheet" th:href="@{/css/style.css}"> 
+    <link rel="icon" type="image/x-icon" th:href="@{/images/favicon.png}"> 
+</head> 
+<body> 
+ <header th:replace="fragments/header :: header-nav"></header>
+ 
+    <div class="container"> 
+        <h1>Todas nuestras recetas</h1> 
+         <div class="recetas-grid"> 
+            <div th:each="receta : ${paginaRecetas.content}" class="receta-card">
+                <img th:if="${receta.foto}" th:src="@{'/images/recetas/' + ${receta.foto}}"  alt="Foto de la receta"> 
+                <img th:unless="${receta.foto}" th:src="@{/images/recetas/receta_placeholder.png}"  alt="Foto no disponible"> 
+                <h3 th:text="${receta.nombre}">Título de la Receta</h3> 
+                <p th:text="${receta.instrucciones}">Descripción breve de la receta.</p> 
+            </div> 
+         </div> 
+        <div th:if="${paginaRecetas.totalPages > 0}" class="pagination-container"> 
+            <ul> 
+                <li th:class="${paginaRecetas.first} ? 'disabled' : ''"> 
+                    <a th:href="@{/recetas(page=${paginaRecetas.number - 1}, size=${paginaRecetas.size})}">Anterior</a> 
+                </li> 
+ 
+                <li th:each="i : ${#numbers.sequence(0, paginaRecetas.totalPages - 1)}"  
+                    th:class="${i == paginaRecetas.number ? 'active' : ''}"> 
+                    <a th:href="@{/recetas(page=${i}, size=${paginaRecetas.size})}" th:text="${i + 1}">1</a> 
+                </li> 
+ 
+                <li th:class="${paginaRecetas.last} ? 'disabled' : ''"> 
+                    <a th:href="@{/recetas(page=${paginaRecetas.number + 1}, size=${paginaRecetas.size})}">Siguiente</a> 
+                </li> 
+            </ul> 
+        </div> 
+    </div> 
+ <footer th:replace="fragments/footer :: footer-nav"></footer>
+</body> 
+</html> 

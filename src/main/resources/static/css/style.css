@@ -1,0 +1,152 @@
+body {
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f8f5f2;
+    color: #444;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #3f3e40;
+    color: #fff;
+    padding: 1.5rem 0;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+footer {
+    position: fixed;
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    bottom: 0;
+    background-color: #3f3e40;
+    color: #fff;
+    padding: 0.05rem 0;
+    text-align: center;
+    width: 100%;
+}
+
+h1 {
+    font-family: 'Georgia', serif;
+    font-size: 2.5rem;
+    margin: 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+nav ul {
+    list-style-type: none;
+    padding: 0;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+nav li {
+    display: inline-block;
+    margin: 0 15px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+nav a:hover {
+    background-color: #555456;
+    color: #fff;
+}
+
+.container {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.recetas-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 25px; 
+    margin-top: 2rem; 
+} 
+ 
+.receta-card { 
+    background-color: #f8f5f2; 
+    border-radius: 10px; 
+    overflow: hidden; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    transition: transform 0.3s ease; 
+    text-align: center; 
+}
+
+.receta-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); 
+}
+
+.receta-card img { 
+    width: 100%; 
+    height: 200px; 
+    object-fit: cover; 
+}
+
+.receta-card h3 { 
+    font-size: 1.4rem; 
+    margin: 15px 0 5px; 
+    color: #3f3e40; 
+} 
+ 
+.receta-card p { 
+    font-size: 0.9rem; 
+    color: #666; 
+    padding: 0 15px 15px; 
+    margin: 0; 
+}
+
+.pagination-container {
+    text-align: center; 
+    margin-top: 2rem; 
+    margin-bottom: 2rem; 
+}
+
+.pagination-container ul { 
+    list-style: none; 
+    padding: 0; 
+    display: inline-flex; 
+    gap: 5px; 
+} 
+ 
+.pagination-container li { 
+    display: inline; 
+} 
+ 
+.pagination-container a { 
+    text-decoration: none; 
+    padding: 8px 15px; 
+    border: 1px solid #ccc; 
+    color: #3f3e40; 
+    border-radius: 5px; 
+    transition: background-color 0.3s, border-color 0.3s; 
+} 
+ 
+.pagination-container a:hover { 
+    background-color: #f0f0f0; 
+    border-color: #aaa; 
+} 
+ 
+.pagination-container li.active a { 
+    background-color: #3f3e40; 
+    color: white; 
+    border-color: #3f3e40; 
+} 
+ 
+.pagination-container li.disabled a { 
+    color: #aaa; 
+    pointer-events: none; 
+    background-color: #f8f8f8; 
+} 
