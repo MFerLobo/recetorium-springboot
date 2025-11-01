@@ -1,0 +1,16 @@
+<div th:fragment="receta-card(receta)" class="receta-card">
+    <a th:href="@{'/recetas/' + ${receta.id}}" class="receta-card-link">
+    
+        <img th:if="${receta.foto}" 
+             th:src="@{'/images/recetas/' + ${receta.foto}}" 
+             alt="Foto de la receta"> 
+
+        <img th:unless="${receta.foto}" 
+             th:src="@{/images/recetas/receta_placeholder.png}" 
+             alt="Foto no disponible"> 
+
+        <h3 th:text="${receta.nombre}"></h3> 
+        <p th:text="${receta.instrucciones}"></p> 
+
+    </a>
+</div>

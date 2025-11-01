@@ -1,6 +1,6 @@
 body {
     font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
-    background-color: #f8f5f2;
+    background-color: #f2f8f3;
     color: #444;
     margin: 0;
     padding: 0;
@@ -30,6 +30,7 @@ h1 {
     font-size: 2.5rem;
     margin: 0;
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    text-align: center;
 }
 
 nav ul {
@@ -68,6 +69,26 @@ nav a:hover {
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
 }
 
+.container p {
+    text-align: center;
+    font-size: large;
+}
+
+.container h3 {
+    text-decoration-line: underline;
+    text-align: center;
+}
+
+.container img {  
+    display: block;         
+    max-width: 400px;  
+    width: 100%;        
+    height: auto;          
+    object-fit: cover;      
+    margin: 20px auto;       
+    border-radius: 10px;
+}
+
 .recetas-grid { 
     display: grid; 
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
@@ -82,6 +103,7 @@ nav a:hover {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
     transition: transform 0.3s ease; 
     text-align: center; 
+    min-height: 350px;
 }
 
 .receta-card:hover { 
@@ -99,13 +121,19 @@ nav a:hover {
     font-size: 1.4rem; 
     margin: 15px 0 5px; 
     color: #3f3e40; 
+    text-decoration: none;
 } 
  
 .receta-card p { 
     font-size: 0.9rem; 
     color: #666; 
     padding: 0 15px 15px; 
-    margin: 0; 
+    margin: 0;
+}
+
+.receta-card-link{
+    text-decoration: none;
+    color: inherit;
 }
 
 .pagination-container {
@@ -150,3 +178,8 @@ nav a:hover {
     pointer-events: none; 
     background-color: #f8f8f8; 
 } 
+
+.ver-mas {
+    text-align: center;
+    padding: 30px;
+}

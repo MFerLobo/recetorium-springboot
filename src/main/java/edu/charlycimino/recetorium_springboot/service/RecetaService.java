@@ -31,4 +31,8 @@ public class RecetaService {
     public Page<Receta> obtenerRecetas(Pageable pageable) { 
         return recetaRepository.findAll(pageable); 
     }  
+    
+    public Receta obtenerRecetaPorId(Long id) { 
+        return recetaRepository.findById(id).orElse(null); 
+    } 
 }

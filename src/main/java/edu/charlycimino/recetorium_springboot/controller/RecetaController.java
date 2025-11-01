@@ -15,6 +15,7 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @Controller 
 public class RecetaController { 
@@ -31,4 +32,18 @@ public class RecetaController {
          
         return "recetas/list"; 
     } 
+    
+    //Página individual de la recenta
+    @GetMapping("/recetas/{id}")
+    public String verDetalle(@PathVariable Long id, Model model) {
+
+        Receta receta = recetaService.obtenerRecetaPorId(id);
+
+        if (receta == null) {
+            return "redirect:/recetas?error=notfound"; // opcional
+        }
+
+        model.addAttribute("receta", receta);
+        return "recetas/detalle"; // nueva vista
+    }
 } 
